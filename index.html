@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recorrido Virtual - Planta Industrial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pantalla de carga -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>Planta Industrial Virtual</h1>
+            <div class="loader"></div>
+            <p>Cargando entorno 3D...</p>
+        </div>
+    </div>
+
+    <!-- Panel de información -->
+    <div id="info-panel">
+        <h2>Recorrido Virtual - Planta Industrial</h2>
+        <p>Controles:</p>
+        <ul>
+            <li><strong>W, A, S, D</strong> - Movimiento</li>
+            <li><strong>Mouse</strong> - Mirar alrededor</li>
+            <li><strong>Shift</strong> - Correr</li>
+            <li><strong>E</strong> - Interactuar con equipos</li>
+            <li><strong>X</strong> - Cerrar panel de información</li>
+            <li><strong>I</strong> - Info del área actual</li>
+            <li><strong>M</strong> - Mostrar/Ocultar mapa</li>
+            <li><strong>ESC</strong> - Menú de navegación</li>
+        </ul>
+        <button id="start-btn">Comenzar Recorrido</button>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" style="display: none;">
+        <div class="hud-top">
+            <div class="location-indicator">
+                <span id="current-area">Área de Recepción</span>
+            </div>
+            <div class="time-indicator">
+                <span id="time-display">08:00 AM</span>
+            </div>
+        </div>
+
+        <div class="hud-center">
+            <div class="crosshair"></div>
+            <div id="interaction-prompt" style="display: none;">
+                <p>🎯 Objeto interactivo cerca</p>
+                <p>Presiona <strong style="color: #00FF00; font-size: 1.3em;">E</strong> para ver información</p>
+            </div>
+        </div>
+
+        <div class="hud-bottom">
+            <button class="hud-button" id="toggle-map">
+                <span>📍 Mapa (M)</span>
+            </button>
+            <button class="hud-button" id="toggle-info">
+                <span>ℹ️ Info Área (I)</span>
+            </button>
+            <button class="hud-button" id="toggle-menu">
+                <span>☰ Menú (ESC)</span>
+            </button>
+            <button class="hud-button" id="exit-app" style="background: rgba(231, 76, 60, 0.7);">
+                <span>🚪 Salir</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mini mapa -->
+    <div id="minimap" style="display: none;">
+        <h3>Mapa de la Planta</h3>
+        <canvas id="map-canvas" width="300" height="300"></canvas>
+        <div class="map-legend">
+            <div><span class="legend-marker player"></span> Tu posición</div>
+            <div><span class="legend-marker poi"></span> Puntos de interés</div>
+        </div>
+    </div>
+
+    <!-- Panel de detalles -->
+    <div id="detail-panel" style="display: none;">
+        <button class="close-btn" id="close-detail" title="Cerrar (X)">&times;</button>
+        <h3 id="detail-title">Título</h3>
+        <div id="detail-content">
+            <p>Contenido del panel</p>
+        </div>
+        <div id="detail-image"></div>
+        <p style="text-align: center; color: #888; font-size: 0.9em; margin-top: 10px;">
+            Presiona <strong>X</strong> para cerrar
+        </p>
+    </div>
+
+    <!-- Menú de navegación rápida -->
+    <div id="quick-menu" style="display: none;">
+        <h3>Áreas de la Planta</h3>
+        <div class="menu-areas">
+            <button class="area-btn" data-area="reception">Área de Recepción</button>
+            <button class="area-btn" data-area="production">Área de Producción</button>
+            <button class="area-btn" data-area="assembly">Área de Ensamblaje</button>
+            <button class="area-btn" data-area="quality">Control de Calidad</button>
+            <button class="area-btn" data-area="warehouse">Almacén</button>
+            <button class="area-btn" data-area="maintenance">Mantenimiento</button>
+            <button class="area-btn" data-area="offices">Oficinas</button>
+        </div>
+        <button id="close-menu" class="secondary-btn">Cerrar</button>
+    </div>
+
+    <!-- Contenedor 3D -->
+    <div id="canvas-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
